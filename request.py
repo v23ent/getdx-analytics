@@ -15,7 +15,13 @@ try:
     with psycopg.connect("dbname=analytics user=postgres password=postgres host=localhost") as pg:
         for el in json:
             pg.execute(f'''
-                INSERT INTO users (id, name, username, email) VALUES ({el['id']}, '{el['name']}', '{el['username']}', '{el['email']}')
+                INSERT INTO users (id, name, username, email, phone) VALUES (
+                    {el['id']},
+                    '{el['name']}',
+                    '{el['username']}',
+                    '{el['email']}',
+                    '{el['phone']}'
+                )
                 ON CONFLICT(id)
                 DO UPDATE SET 
                     name = EXCLUDED.name, username = EXCLUDED.username, email = EXCLUDED.email
